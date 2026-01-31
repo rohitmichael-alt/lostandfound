@@ -1,0 +1,9 @@
+
+{
+  "name": "Lost&Found AI",
+  "description": "A smart item recovery system designed to help people report, match, and safely recover lost items using AI-based similarity scoring.",
+  "requestFramePermissions": [
+    "camera",
+    "geolocation"
+  ]
+}
