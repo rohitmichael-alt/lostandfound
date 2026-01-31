@@ -550,6 +550,9 @@ const ProfileView: React.FC<{ user: User | null; onBack: () => void }> = ({ user
 };
 
 const DashboardView: React.FC<{ items: LostFoundItem[] }> = ({ items }) => {
+  // Filter to show only successful/returned items
+  const successfulItems = items.filter(item => item.isRecovered === true);
+
   return (
     <div className="max-w-[1400px] mx-auto py-32 px-8 lg:px-24 animate-reveal page-transition">
       <div className="mb-16">
@@ -575,15 +578,15 @@ const DashboardView: React.FC<{ items: LostFoundItem[] }> = ({ items }) => {
               14,200+
             </div>
             <div className="text-sm font-semibold text-muted uppercase tracking-wider">
-              Verified Followers
+              Verified Users
             </div>
           </div>
           <div className="text-center">
             <div className="text-5xl md:text-6xl font-bold text-text mb-2">
-              851+
+              97%
             </div>
             <div className="text-sm font-semibold text-muted uppercase tracking-wider">
-              Partner Stations
+              Accuracy rate
             </div>
           </div>
           <div className="text-center">
@@ -598,7 +601,7 @@ const DashboardView: React.FC<{ items: LostFoundItem[] }> = ({ items }) => {
       </div>
 
       <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-10">
-        {items.map((item, idx) => (
+        {successfulItems.map((item, idx) => (
           <ItemCard key={item.id} item={item} index={idx} />
         ))}
       </div>
